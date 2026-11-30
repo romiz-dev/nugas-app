@@ -42,7 +42,7 @@ def _run_app(app: TodoApp, interface: NugasInterface, console: Console) -> None:
             interface.show_exit_confirmation()
             if get_confirmation("[Y/n]", console):
                 console.print("[bold green]Menghentikan program...[/bold green]")
-                time.sleep(2)
+                time.sleep(1)
                 console.clear()
                 return
 

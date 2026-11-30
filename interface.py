@@ -71,7 +71,11 @@ class NugasInterface:
         )
 
     def show_delete_tasks(self, tasks: Sequence[Task]) -> None:
-        if tasks:
+        if len(tasks) == 1:
+            instruction = Text(
+                f"Pilih tugas yang ingin dihapus (1, 0 untuk kembali)."
+            )
+        elif tasks:
             instruction = Text(
                 f"Pilih tugas yang ingin dihapus (1-{len(tasks)}, 0 untuk kembali)."
             )
@@ -130,7 +134,10 @@ class NugasInterface:
 
         for task in tasks:
             row = Text()
-            row.append("[✔]" if task.completed else "[ ]", style="dim")
+            if task.completed:
+                row.append("[✔]", style="green")
+            else:
+                row.append("[ ]", style="dim")
             row.append(" ")
             row.append(task.title)
             table.add_row(row)
