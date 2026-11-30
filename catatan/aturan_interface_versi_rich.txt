@@ -1,0 +1,117 @@
+Spesifikasi Antarmuka CLI — Nugas App (Versi rich)
+1. Aturan Umum Tampilan (rich)
+
+    Gunakan Console dari rich.console untuk mencetak output dan membersihkan layar (console.clear()) setiap kali berpindah layar atau memperbarui daftar tugas.
+
+    Gunakan Panel dari rich.panel sebagai pembungkus utama tiap layar, dengan judul layar pada parameter title (title_align="center")—menggantikan pola baris === di atas, samping judul, dan di bawah.
+
+    Gunakan Rule dari rich.rule sebagai pemisah antar-bagian di dalam layar (menggantikan baris ---).
+
+    Gunakan simbol centang \u2714 (✔) berwarna hijau untuk tugas selesai, dan [ ] (atau [dim][ ][/dim]) untuk tugas belum selesai.
+
+    Batasi lebar teks judul tugas di area konten (misalnya maksimal 34 karakter per baris / wrapping otomatis oleh rich) agar tampilan tidak melebar berlebihan.
+
+    Pisahkan fungsi render (ui.py) dari logika data & aksi (app.py / todo.py).
+
+2. Pemetaan Tiap Layar (Screen)
+A. Main Menu (Nugas App)
+
+    Header / Panel: Judul Nugas App.
+
+    Bagian Daftar Tugas: Menampilkan seluruh tugas beserta status [✔] atau []. (Catatan: pada alur Anda "Hapus tugas yang sudah selesai", daftar akan menyusut menyisakan tugas yang belum selesai).
+
+    Pemisah (Rule): Memisahkan daftar tugas dari menu navigasi.
+
+    Daftar Opsi Menu:
+
+        Edit daftar tugas
+
+        Hapus tugas yang sudah selesai
+
+        Catatan pengembang
+
+        Keluar
+
+    Prompt Input: Pilihanmu:  (gunakan IntPrompt dari rich.prompt atau input() setelah render panel/tabel).
+
+B. Dialog Konfirmasi Keluar (Konfirmasi)
+
+    Header / Panel: Judul Konfirmasi.
+
+    Pesan: Apakah anda yakin ingin keluar?
+
+    Prompt Input: [Y/n]:  (bisa memakai Prompt.ask atau input()).
+
+    Perilaku:
+
+        Jika Y atau y: tampilkan pesan Menghentikan program..., jeda 2 detik (time.sleep(2)), lalu hentikan program.
+
+        Jika n atau N: kembali me-render Main Menu.
+
+C. Edit Daftar Tugas (Edit Tugas)
+
+    Header / Panel: Judul Edit Tugas.
+
+    Bagian Daftar Tugas: Menampilkan daftar tugas terkini beserta statusnya.
+
+    Pemisah (Rule) + Opsi Menu:
+
+        Tambah tugas
+
+        Centang tugas
+
+        Hapus tugas yang dipilih
+
+        Kembali (kembali ke Main Menu).
+
+    Prompt Input: Pilihanmu: 
+
+D. Tambah Tugas (Tambah Tugas)
+
+    Header / Panel: Judul Tambah Tugas.
+
+    Bagian Daftar Tugas: Menampilkan daftar tugas terkini (dan langsung menampilkan tugas baru setelah di-submit / di-Enter).
+
+    Pemisah (Rule) + Instruksi:Tambahkan tugas baru dengan mengisi nama tugas baru.
+
+    Pemisah (Rule) + Prompt Input: Nama tugas baru: 
+
+    Perilaku: Setelah pengguna mengetik nama tugas dan menekan Enter, tugas ditambahkan ke daftar lalu layar di-refresh sehingga tugas baru terlihat pada daftar.
+
+E. Centang Tugas (Centang Tugas)
+
+    Header / Panel: Judul Centang Tugas.
+
+    Bagian Daftar Tugas: Menampilkan daftar tugas terkini beserta status [✔] atau [].
+
+    Pemisah (Rule) + Instruksi Dinamis:
+
+        Jika masih ada tugas yang belum selesai: tampilkan rentang nomor/indeks tugas yang bisa dicentang beserta 0 untuk kembali, misalnya Pilih tugas yang ingin dicentang, (3-4, 0 untuk kembali). atau (4, 0 untuk kembali). sesuai sisa item yang belum tercentang.
+
+        Jika semua tugas sudah selesai: ganti instruksi menjadi Horee! Semua tugas sudah selesai, (0 untuk kembali).
+
+    Pemisah (Rule) + Prompt Input: Pilihanmu: 
+
+    Perilaku: Memilih nomor tugas mengubah statusnya menjadi selesai ([✔]) dan me-render ulang layar; memilih 0 kembali ke menu Edit Tugas.
+
+F. Hapus Tugas yang Dipilih (Hapus Tugas)
+
+    Header / Panel: Judul Hapus Tugas.
+
+    Bagian Daftar Tugas: Menampilkan daftar tugas terkini.
+
+    Pemisah (Rule) + Instruksi:Pilih tugas yang ingin dihapus, (1-N, 0 untuk kembali). (sesuaikan batas atas dengan jumlah tugas aktif saat itu).
+
+    Pemisah (Rule) + Prompt Input: Pilihanmu: 
+
+    Perilaku: Memilih nomor tugas menghapus tugas tersebut dan me-render ulang layar; memilih 0 kembali ke menu Edit Tugas.
+
+G. Catatan Pengembang (Catatan Pengembang)
+
+    Header / Panel: Judul Catatan Pengembang (diperbaiki dari mockup yang sempat tertulis Hapus Tugas).
+
+    Isi: Isi sendiri.
+
+    Pemisah (Rule) + Catatan: Aplikasi ini dibuat karena gabut.
+
+    Pemisah (Rule) + Prompt Kembali: Tekan Enter untuk kembali... (kembali ke Main Menu setelah ditekan Enter).
